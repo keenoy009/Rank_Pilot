@@ -26,9 +26,11 @@ interface AppContextType{
 register: (name: string, email: string, password: string)=> Promise<{success: boolean; message?: string}>;
 
 logout: () => void;
+refreshUser: () => Promise<void>;
 }
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000"
+// In production the API is served from the same origin as the client
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL ?? (import.meta.env.DEV ? "http://localhost:5000" : "")
 
 const AppContext = createContext<AppContextType | undefined>(undefined)
 
@@ -73,7 +75,7 @@ const loadUser = async () => {
             setUser(data.user)
         }
 
-    } catch (error) {
+    } catch {
 
         localStorage.removeItem("token");
         setToken(null)
@@ -149,6 +151,15 @@ const register = async (name: string, email: string, password: string) => {
     }
 }
 
+const refreshUser = async () => {
+    try {
+        const { data } = await api.get('/api/auth/user')
+        if (data.success) setUser(data.user)
+    } catch {
+        // ignore - handled on next load
+    }
+}
+
 const logout = async () => {
     setToken(null)
     setUser(null)
@@ -156,7 +167,7 @@ const logout = async () => {
 
 }
 
-    const value = {user,token,loading,api,login,register,logout}
+    const value = {user,token,loading,api,login,register,logout,refreshUser}
 
     return (
         <AppContext.Provider value={value}>

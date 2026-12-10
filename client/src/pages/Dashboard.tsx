@@ -20,7 +20,7 @@ interface AnalysisSummary {
 }
 
 export default function Dashboard() {
-    const {user,api}=useApp()
+    const {user,api,refreshUser}=useApp()
     const navigate = useNavigate();
     const [url, setUrl] = useState("");
     const [analyses, setAnalyses] = useState<AnalysisSummary[]>([]);
@@ -60,6 +60,7 @@ setLoading(false);
 
     useEffect(() => {
         (async () => await fetchRecent())();
+        refreshUser();
     }, []);
 
     return (
@@ -112,7 +113,7 @@ setLoading(false);
                             <BarChart3Icon size={22} />
                         </div>
                         <div>
-                            <p className="text-2xl font-bold text-foreground">{user?.plan === "free" ? `${5 - (user?.analysisCount || 0)}` : "∞"}</p>
+                            <p className="text-2xl font-bold text-foreground">{user?.plan === "free" ? `${Math.max(0, 5 - (user?.analysisCount || 0))}` : "∞"}</p>
                             <p className="text-xs text-muted-foreground">Scans Left Today</p>
                         </div>
                     </div>

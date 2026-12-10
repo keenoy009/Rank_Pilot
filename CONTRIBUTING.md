@@ -1,14 +1,14 @@
-# Contributing to SEO Rank Tracker
+# Contributing to Rank Pilot
 
-First off, thank you for considering contributing to SEO Rank Tracker! It's people like you that make SEO Rank Tracker such a great tool.
+First off, thank you for considering contributing to Rank Pilot! It's people like you that make Rank Pilot such a great tool.
 
 ## Where do I go from here?
 
-If you've noticed a bug or have a feature request, make sure to check our [Issues](https://github.com/GreatStackDev/seo-rank-tracker/issues) page to see if someone else has already created a ticket. If not, go ahead and [make one](https://github.com/GreatStackDev/seo-rank-tracker/issues/new)!
+If you've noticed a bug or have a feature request, make sure to check our [Issues](https://github.com/keenoy009/AI_SEO_RANK_TRACKER/issues) page to see if someone else has already created a ticket. If not, go ahead and [make one](https://github.com/keenoy009/AI_SEO_RANK_TRACKER/issues/new)!
 
 ## Fork & create a branch
 
-If this is something you think you can fix, then fork SEO Rank Tracker and create a branch with a descriptive name.
+If this is something you think you can fix, then fork Rank Pilot and create a branch with a descriptive name.
 
 A good branch name would be (where issue #325 is the ticket you're working on):
 
@@ -21,8 +21,9 @@ git checkout -b 325-add-keyword-density-check
 Make sure you have Node.js installed. We recommend the latest LTS version.
 
 ```bash
-npm install
-npm run dev
+npm run install-all
+npm run dev:server   # terminal 1
+npm run dev:client   # terminal 2
 ```
 
 ## Make your changes

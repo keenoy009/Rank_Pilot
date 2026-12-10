@@ -81,7 +81,7 @@ return
     } else if (analysis.status === "failed") {
         if (pollRef.current) clearInterval(pollRef.current);
 
-        setError("Analysis failed. The AI model might be down.");
+        setError(analysis.error ? `Analysis failed: ${analysis.error}` : "Analysis failed. Please try again.");
         setAnalyzing(false);
 
     } else {
@@ -92,7 +92,7 @@ if (attempts > 5) setCurrentStep(2)
 
     }
 
-} catch (error) {
+} catch {
     //Ignore polling errors
 
 }

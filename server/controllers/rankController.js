@@ -160,7 +160,7 @@ export const refreshKeyword = async (req, res) => {
 // Delete keyword tracking
 export const deleteKeyword = async (req, res) => {
     try {
-        const tracking = await KeywordTracking.findByIdAndDelete({
+        const tracking = await KeywordTracking.findOneAndDelete({
             _id: req.params.id,
             userId: req.userId
         });

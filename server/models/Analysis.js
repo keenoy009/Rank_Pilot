@@ -166,6 +166,7 @@ status: {
   enum: ["pending", "processing", "completed", "failed"],
   default: "pending"
 },
+error: { type: String, default: "" },
 }, { timestamps: true })
 
 const Analysis = mongoose.model('Analysis', analysisSchema)

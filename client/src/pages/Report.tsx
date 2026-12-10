@@ -11,6 +11,7 @@ interface AnalysisData {
     url: string;
     overallScore: number;
     status: string;
+    error?: string;
     createdAt: string;
     loadTime: number;
     pageSize: number;
@@ -143,7 +144,7 @@ export default function Report() {
                 <div className="text-center bg-card border border-border rounded-2xl p-10">
                     <AlertCircle size={48} className="mx-auto text-danger mb-4" />
                     <h2 className="text-xl font-bold text-foreground mb-2">Analysis Failed</h2>
-                    <p className="text-muted-foreground text-sm mb-6">The AI model might be down. Please try again later.</p>
+                    <p className="text-muted-foreground text-sm mb-6">{analysis.error || "Something went wrong while analyzing this page. Please try again."}</p>
                     <Link to="/analyze" className="bg-primary px-5 py-2.5 rounded-xl text-sm font-semibold text-primary-foreground inline-block" style={{ color: "var(--background)" }}>
                         Try Again
                     </Link>

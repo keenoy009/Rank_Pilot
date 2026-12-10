@@ -169,5 +169,7 @@ return {
 
         }
     }
+
+    return { success: false, error: error.message };
 }
 }
