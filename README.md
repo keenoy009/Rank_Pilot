@@ -2,7 +2,7 @@
 
 Rank Pilot is a full-stack web app that audits any website's SEO with AI and tracks where your pages rank on Google for the keywords you care about.
 
-**Live demo:** _coming soon_
+**Live demo:** [rank-pilot-l2tn.onrender.com](https://rank-pilot-l2tn.onrender.com)
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
