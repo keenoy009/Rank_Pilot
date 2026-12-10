@@ -54,7 +54,7 @@ setCurrentStep(1)
 
 // Poll for completion
 let attempts = 0;
-const maxAttempts = 60; // 2 minutes max
+const maxAttempts = 90; // 3 minutes max
 
 pollRef.current = setInterval(async () => {
     attempts++;

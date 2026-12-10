@@ -4,7 +4,7 @@ First off, thank you for considering contributing to Rank Pilot! It's people lik
 
 ## Where do I go from here?
 
-If you've noticed a bug or have a feature request, make sure to check our [Issues](https://github.com/keenoy009/AI_SEO_RANK_TRACKER/issues) page to see if someone else has already created a ticket. If not, go ahead and [make one](https://github.com/keenoy009/AI_SEO_RANK_TRACKER/issues/new)!
+If you've noticed a bug or have a feature request, make sure to check our [Issues](https://github.com/keenoy009/Rank_Pilot/issues) page to see if someone else has already created a ticket. If not, go ahead and [make one](https://github.com/keenoy009/Rank_Pilot/issues/new)!
 
 ## Fork & create a branch
 

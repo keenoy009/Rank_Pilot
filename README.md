@@ -38,7 +38,7 @@ Rank Pilot is a full-stack web app that audits any website's SEO with AI and tra
 ## Project Structure
 
 ```
-AI_SEO_RANK_TRACKER/
+Rank_Pilot/
 ├── client/                     # React + Vite frontend
 │   ├── public/
 │   └── src/
@@ -72,8 +72,8 @@ AI_SEO_RANK_TRACKER/
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/keenoy009/AI_SEO_RANK_TRACKER.git
-cd AI_SEO_RANK_TRACKER
+git clone https://github.com/keenoy009/Rank_Pilot.git
+cd Rank_Pilot
 npm run install-all
 ```
 

@@ -26,14 +26,16 @@ const runAnalysis = async (analysis, userId) => {
         if (!aiResult.success) return markFailed(analysis, aiResult.error || "AI analysis failed");
 
         // Step 3: Save results
-        analysis.overallScore = aiResult.data.overallScore || 0;
+        analysis.overallScore = Math.min(100, Math.max(0, aiResult.data.overallScore || 0));
         analysis.categories = aiResult.data.categories || {};
         analysis.metaData = scrapeResult.data.metaData || {};
         analysis.headings = scrapeResult.data.headings || {};
         analysis.links = scrapeResult.data.links || {};
         analysis.images = scrapeResult.data.images || {};
         analysis.keywords = aiResult.data.keywords || [];
-        analysis.issues = aiResult.data.issues || [];
+        analysis.issues = (aiResult.data.issues || [])
+            .map((i) => ({ ...i, severity: String(i.severity || "").toLowerCase() }))
+            .filter((i) => ["critical", "warning", "info"].includes(i.severity) && i.message);
         analysis.loadTime = scrapeResult.data.loadTime || 0;
         analysis.pageSize = scrapeResult.data.pageSize || 0;
         analysis.wordCount = scrapeResult.data.wordCount || 0;

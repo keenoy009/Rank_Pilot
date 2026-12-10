@@ -2,6 +2,13 @@ import { GoogleGenAI, Type } from '@google/genai'
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
 
+// Primary model first, then fallbacks used when it is overloaded or unavailable
+const MODELS = [...new Set([
+    process.env.GEMINI_MODEL || 'gemma-4-31b-it',
+    'gemini-3.5-flash-lite',
+    'gemini-3.5-flash',
+])]
+
 // Response schema for structured SEO analysis
 const seoAnalysisSchema = {
     type: Type.OBJECT,
@@ -114,17 +121,31 @@ Severity levels must be exactly one of: "critical", "warning", or "info".
 Provide 5-15 issues sorted by severity (critical first). Be specific and actionable with recommendations.
 Extract top 10 keywords by frequency from the page content.`;
 
-const response = await ai.models.generateContent({
-    model: process.env.GEMINI_MODEL || 'gemma-4-31b-it',
-    contents: [{ role: "user", parts: [{ text: prompt }] }],
-    config: {
-        responseMimeType: "application/json",
-        responseSchema: seoAnalysisSchema,
+// Try the primary model, retrying transient errors (503 / 429), then fall back
+let analysis, lastError;
+for (const model of MODELS) {
+    for (let attempt = 1; attempt <= 2 && !analysis; attempt++) {
+        try {
+            const response = await ai.models.generateContent({
+                model,
+                contents: [{ role: "user", parts: [{ text: prompt }] }],
+                config: {
+                    responseMimeType: "application/json",
+                    responseSchema: seoAnalysisSchema,
+                }
+            })
+            const text = (response.text || '').replace(/^```(?:json)?\s*|\s*```$/g, '').trim()
+            analysis = JSON.parse(text)
+        } catch (err) {
+            lastError = err;
+            console.warn(`Gemini ${model} attempt ${attempt} failed:`, err.message?.slice(0, 200));
+            await new Promise((r) => setTimeout(r, 2000 * attempt));
+        }
     }
-})
+    if (analysis) break;
+}
 
-const text = (response.text || '').replace(/^```(?:json)?\s*|\s*```$/g, '').trim()
-const analysis = JSON.parse(text)
+if (!analysis) throw lastError || new Error("AI analysis failed");
 
 return { success: true, data: analysis }
 
@@ -132,7 +153,13 @@ return { success: true, data: analysis }
     catch(error){
         console.error("Gemini analysis error:", error.message);
 
-return { success: false, error: error.message };
+const overloaded = /503|UNAVAILABLE|high demand|429|RESOURCE_EXHAUSTED/i.test(error.message || "");
+return {
+    success: false,
+    error: overloaded
+        ? "The AI service is busy right now. Please try again in a minute."
+        : "AI analysis failed. Please try again.",
+};
 
     }
 
